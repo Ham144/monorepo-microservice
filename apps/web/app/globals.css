@@ -1,50 +1,47 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-}
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
+    /* Hitam sebagai warna utama */
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 10%;
 
-.imgDark {
-  display: none;
-}
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* 🔥 INI PENTING UNTUK BORDER DAN RADIUS */
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 0% 3.9%;
+
+    --radius: 0.75rem; /* Ubah radius default (0.5rem → 0.75rem biar lebih lembut) */
   }
 
-  .imgLight {
-    display: none;
+  body {
+    @apply bg-background text-foreground antialiased;
   }
-  .imgDark {
-    display: unset;
+
+  /* Tambahan untuk seluruh card/shadcn component */
+  .card {
+    @apply border border-border rounded-lg bg-card text-card-foreground shadow-sm;
   }
 }

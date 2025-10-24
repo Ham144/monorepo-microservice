@@ -11,6 +11,7 @@ model Warehouse {
   id          String   @id @default(cuid())
   name        String
   budgets     Budget[]
+  //untuk sisa uang current(budget[month] - budget sum amounts) disimpan di cache
 }
 
 model Budget {

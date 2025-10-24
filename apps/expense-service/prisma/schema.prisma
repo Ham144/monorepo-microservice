@@ -1,0 +1,32 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model ExpenseRevenue {
+  id String @id @default(uuid())
+  warehouseId String
+  title String
+  amount Float
+  note String
+  category ExpenseRevenueCategory[]
+  attachments String[]
+  type ExpenseRevenueTypes 
+  createdAt DateTime @default(now()) //no updateAt, bisa kacau
+}
+
+model ExpenseRevenueCategory {
+  name String @id
+  no String @unique //account number
+  description String
+  Expense ExpenseRevenue[]
+}
+
+enum ExpenseRevenueTypes {
+  IN
+  OUT
+}

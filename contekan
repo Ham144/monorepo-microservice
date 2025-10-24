@@ -1,0 +1,6 @@
+install broker di root (alternative rabbitmq)              : pnpm add -w @nestjs/microservices ioredis
+untuk install app service baru                             : npx @nestjs/cli new warehouse-service --skip-git
+untuk jalankan satu app service saja                       : npx turbo run dev --filter=apps/web
+installing prisma                                          : 
+-cd dulu; pnpm add prisma @prisma/client -D
+-npx prisma init --datasource-provider postgresql
